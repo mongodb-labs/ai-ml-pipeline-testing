@@ -22,6 +22,13 @@ export_ssl_cert_file
 
 pip install uv rust-just
 
+# The venv above is the host's system Python (3.10 on ubuntu2204), which does
+# not satisfy the package's requires-python, so uv would otherwise download the
+# newest CPython it knows about, for which some dependencies (e.g. ormsgpack)
+# have no wheels and cannot be built from source. Pin it to the version the
+# task asks for.
+export UV_PYTHON=${PYTHON_VERSION:-3.11}
+
 just install
 
 just unit_tests
