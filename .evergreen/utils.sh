@@ -52,6 +52,20 @@ is_python_310() {
 }
 
 
+# Point SSL_CERT_FILE at a certifi CA bundle.
+export_ssl_cert_file() {
+    local python_binary="${1:-$(command -v python || true)}"
+    if [ -z "$python_binary" ]; then
+        echo "export_ssl_cert_file: no python on PATH; activate a venv first."
+        exit 1
+    fi
+    $python_binary -m pip install -q -U certifi
+    SSL_CERT_FILE=$($python_binary -c "import certifi; print(certifi.where())")
+    export SSL_CERT_FILE
+    echo "SSL_CERT_FILE=$SSL_CERT_FILE"
+}
+
+
 
 # Start the mongodb-atlas-local container ourselves, with auto-embedding enabled.
 #
