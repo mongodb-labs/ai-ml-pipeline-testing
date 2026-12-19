@@ -25,8 +25,12 @@ export_ssl_cert_file
 pip install -U pip
 pip install uv
 
+# The venv above is the host's system Python (3.10 on rhel8.9), which does not
+# satisfy the package's requires-python, so pin the version the task asks for
+# and let uv download it if the host does not have it.
+export UV_PYTHON=${PYTHON_VERSION:-3.11}
+
 # Run tests.
-UV_PYTHON=$PYTHON_BINARY \
 MONGODB_DATABASE="llama_index_test_db" \
 MONGODB_COLLECTION="llama_index_test_vectorstore" \
 MONGODB_INDEX="vector_index" \

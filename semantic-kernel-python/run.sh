@@ -20,6 +20,15 @@ $PYTHON_BINARY -m venv venv_wrapper
 source venv_wrapper/bin/activate
 pip install --upgrade uv
 
+# The wrapper venv above is the host's system Python (3.10 on rhel8.9), which
+# does not satisfy semantic-kernel's requires-python (>=3.11). It only exists to
+# provide uv, so deactivate it as the target environment: otherwise
+# `uv pip install` installs into it instead of the .venv that `make install-sk`
+# creates. uv stays on PATH. Pin the version of that .venv (the Makefile
+# defaults to the newest CPython, which some dependencies do not support yet).
+unset VIRTUAL_ENV
+export PYTHON_VERSION=${PYTHON_VERSION:-3.11}
+
 make install-python
 make install-sk
 make install-pre-commit
