@@ -61,6 +61,7 @@ secrets-export.sh
 env.sh
 
 # Repo checkouts
+google-adk-python/.venv/
 haystack-fulltext/haystack-core-integrations
 haystack-embeddings/haystack-core-integrations
 pymongo-voyageai/pymongo-voyageai

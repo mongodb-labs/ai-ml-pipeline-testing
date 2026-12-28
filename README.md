@@ -18,6 +18,9 @@ See the [Contributing Guide](./CONTRIBUTING.md#upstream-repo-considerations)
 
 See the [Contributing Guide](./CONTRIBUTING.md#running-tests-locally)
 
+The [Google ADK release checks](./google-adk-python/README.md) use published
+PyPI wheels and run without Atlas or testing credentials.
+
 ## Running a patch build of a given PR
 
 Rather than making a new branch and modifying a `config.env` file, you can run a patch build as follows:
