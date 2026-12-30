@@ -118,6 +118,29 @@ post:
       args: [.evergreen/teardown.sh]
 
 tasks:
+  - name: test-google-adk-python-unit
+    tags: [unit]
+    commands:
+      - func: "fetch repo"
+      - command: subprocess.exec
+        type: test
+        params:
+          working_dir: "src"
+          binary: bash
+          args: [google-adk-python/run-unit-tests.sh]
+      - command: attach.xunit_results
+        params:
+          file: src/google-adk-python/adk-python/results.xml
+
+  - name: test-google-adk-python-releases
+    commands:
+      - command: subprocess.exec
+        type: test
+        params:
+          working_dir: "src"
+          binary: bash
+          args: [google-adk-python/run.sh]
+
   - name: test-semantic-kernel-python-local
     tags: [local]
     commands:
@@ -385,6 +408,17 @@ tasks:
 
 
 buildvariants:
+  - name: test-google-adk-python-ubuntu
+    display_name: Google ADK Python
+    tags: [python]
+    expansions:
+      DIR: google-adk-python
+    run_on:
+      - ubuntu2204-small
+    tasks:
+      - name: test-google-adk-python-unit
+      - name: test-google-adk-python-releases
+
   - name: test-semantic-kernel-python-rhel
     display_name: Semantic-Kernel RHEL Python
     tags: [python]

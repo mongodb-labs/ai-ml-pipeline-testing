@@ -18,6 +18,10 @@ See the [Contributing Guide](./CONTRIBUTING.md#upstream-repo-considerations)
 
 See the [Contributing Guide](./CONTRIBUTING.md#running-tests-locally)
 
+The [Google ADK pipeline](./google-adk-python/README.md) runs the upstream
+MongoDB unit tests on `main` and checks published PyPI wheels separately.
+Both tasks run locally without Atlas or testing credentials.
+
 ## Running a patch build of a given PR
 
 Rather than making a new branch and modifying a `config.env` file, you can run a patch build as follows:
