@@ -62,6 +62,7 @@ env.sh
 
 # Repo checkouts
 google-adk-python/.venv/
+google-adk-python/adk-python/
 haystack-fulltext/haystack-core-integrations
 haystack-embeddings/haystack-core-integrations
 pymongo-voyageai/pymongo-voyageai

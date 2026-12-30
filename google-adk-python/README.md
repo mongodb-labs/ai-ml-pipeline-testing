@@ -1,4 +1,32 @@
-# Google ADK Python release checks
+# Google ADK Python
+
+The `test-google-adk-python-ubuntu` Evergreen variant runs two independent
+tasks. Both use the shared `pre` and `post` hooks and skip Atlas provisioning.
+If the project's periodic build selects tasks explicitly, include both tasks.
+
+## Upstream MongoDB unit tests
+
+`test-google-adk-python-unit` fetches the latest commit on
+[`google/adk-python` main](https://github.com/google/adk-python/tree/main)
+on each run and logs the commit SHA. It runs only
+[`tests/unittests/integrations/mongodb/`](https://github.com/google/adk-python/tree/main/tests/unittests/integrations/mongodb).
+The suite uses mocks and a fake MongoDB client.
+
+Run from the pipeline repository root with Python 3.10+ and access to GitHub
+and PyPI. The fetch step replaces `google-adk-python/adk-python/`, so keep
+local edits outside that directory.
+
+```bash
+DIR=google-adk-python bash .evergreen/fetch-repo.sh
+bash google-adk-python/run-unit-tests.sh
+```
+
+The runner uses uv to provision Python 3.11, installs the checkout with the
+`mongodb` extra and pytest tools using Google's `constraints-3.11.txt`, and
+writes JUnit XML to `google-adk-python/adk-python/results.xml`. Rerun the
+second command alone to test the same checkout.
+
+## Published release checks
 
 Run from the repository root with Python 3.10+ and access to PyPI.
 
@@ -10,17 +38,8 @@ bash google-adk-python/run.sh
 bash google-adk-python/run.sh --version 2.17.1
 ```
 
-The script installs the checking tools in a local virtual environment and runs
-the offline tests first. It never installs or imports Google ADK.
-
-## What runs in CI
-
-Evergreen runs `test-google-adk-python-releases` on the
-`test-google-adk-python-ubuntu` variant. The shared `pre` hook assumes the AWS
-role, checks out the pipeline and fetches test secrets. The task runs
-`google-adk-python/run.sh` without provisioning Atlas, then the shared `post`
-hook runs teardown. The project's periodic build controls scheduling. If it
-selects variants explicitly, include this variant.
+The `test-google-adk-python-releases` task runs `run.sh`. It tests the release
+checker itself before inspecting published wheels, without importing ADK.
 
 Each run checks all non-yanked [google-adk releases on PyPI](https://pypi.org/project/google-adk/#history)
 from 2.10.0, the first release with the MongoDB extra. This covers multiple
